@@ -4,26 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Паспорт цены</title>
+  <link rel="stylesheet" href="colors.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <p class="brand"><a href="./">Паспорт цены</a></p>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><i aria-hidden="true"></i>Паспорт цены</a>
+      <nav aria-label="Разделы"><a href="./#ex">Примеры</a><a href="./#cats">Категории</a></nav>
+    </div>
   </header>
   <main id="main" tabindex="-1">
-    <p>Загрузка…</p>
+    <p class="wrap loading">Загрузка…</p>
   </main>
-  <template id="search">
-    <form class="search" action="./" method="get">
-      <label for="sku">Артикул или ссылка WB</label>
-      <div class="row">
-        <input id="sku" name="sku" type="text" inputmode="url" autocomplete="off" aria-describedby="sku-hint" required>
-        <button type="submit">Проверить</button>
-      </div>
-      <p id="sku-hint" class="hint">Например, 123456789 или https://www.wildberries.ru/catalog/123456789/detail.aspx</p>
-    </form>
-  </template>
-  <noscript><p>Для работы страницы нужен JavaScript.</p></noscript>
+  <footer class="foot"><div class="wrap" id="foot"></div></footer>
+  <noscript><p class="wrap">Для работы страницы нужен JavaScript.</p></noscript>
 </body>
 </html>

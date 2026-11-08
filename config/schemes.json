@@ -1,21 +1,11 @@
 {
-  "_note": "Палитры из Figma: «Библиотека компонентов», группы 21:29569 / 21:29570 / 21:29579. Левая колонка — «Цвета фона», правая — «Цвета объектов». Объекты в библиотеке нарисованы в схеме source. Нижняя строка обеих колонок (чёрный и белый) одинакова во всех схемах — это общие neutrals; у схемы свои только 3 цвета фона и 3 цвета объектов.",
-  "neutrals": { "ink": "#181817", "white": "#ffffff" },
-  "source": "lilac",
-  "roles": {
-    "bg1": "background", "bg2": "background", "bg3": "background", "ink": "background",
-    "obj1": "object", "obj2": "object", "obj3": "object", "white": "object"
+  "_note": "Одна палитра сайта и карточки (решение 08.11.2026, docs/SPEC.md → «Открытые вопросы»). Основа — схема «Бирюзовая» из svg-composer (band #beebeb = bg1, band2 #80dada = bg2); к ней добавлены белые плашки, акцент для зачёркнутой цены и розовый для зачёркивания. light — карточка (SVG/PNG всегда светлые) и светлая тема страницы; dark — только тёмная тема страницы. Роли: band — фон карточки и шапок страницы; band2 — знак «Паспорт цены»; surface — плашки и основной фон страницы; ink / ink2 — основной и вторичный текст, линия цены; line — сетка и рамки; accent — зачёркнутая цена на графике, ссылки, кнопка; accentInk — текст на accent; strike — линия зачёркивания и отметка роста зачёркнутой; soft — подложка подвала; mid — «без изменений» в сводке; nodata — «мало данных» в сводке; gap — штриховка дней без данных.",
+  "light": {
+    "band": "#beebeb", "band2": "#80dada", "surface": "#ffffff", "ink": "#141615", "ink2": "#4b5251", "line": "#d5dddc",
+    "accent": "#3f4bd1", "accentInk": "#ffffff", "strike": "#e0457a", "soft": "#f3f7f7", "mid": "#80dada", "nodata": "#c9d2d1", "gap": "#9aa7a5"
   },
-  "canvasRole": "bg1",
-  "schemes": [
-    { "id": "lilac", "name": "Сиреневая",
-      "colors": { "bg1": "#d7cdf5", "bg2": "#aa9bf0", "bg3": "#7864d7",
-                  "obj1": "#f9ecb0", "obj2": "#f9a3aa", "obj3": "#ffe3e1" } },
-    { "id": "peach", "name": "Персиковая",
-      "colors": { "bg1": "#fdd7b9", "bg2": "#fac896", "bg3": "#d27532",
-                  "obj1": "#f9ecb0", "obj2": "#80dada", "obj3": "#beebeb" } },
-    { "id": "teal", "name": "Бирюзовая",
-      "colors": { "bg1": "#beebeb", "bg2": "#80dada", "bg3": "#5abebe",
-                  "obj1": "#ffd4f2", "obj2": "#6d7bfc", "obj3": "#b6c6fe" } }
-  ]
+  "dark": {
+    "band": "#15302f", "band2": "#1f4a48", "surface": "#0f1312", "ink": "#eef3f2", "ink2": "#a9b6b4", "line": "#26302f",
+    "accent": "#8f99ff", "accentInk": "#0f1312", "strike": "#ff7aa6", "soft": "#161c1b", "mid": "#2f7f7c", "nodata": "#3a4645", "gap": "#5d6b69"
+  }
 }

@@ -3,9 +3,9 @@
 import { Resvg } from '@resvg/resvg-js';
 import { fileURLToPath } from 'node:url';
 
-export const FONTS = ['Inter-400.ttf', 'Inter-600.ttf'].map((f) => fileURLToPath(new URL(`../fonts/${f}`, import.meta.url)));
+export const FONTS = ['Onest-400.ttf', 'Onest-600.ttf', 'Onest-800.ttf'].map((f) => fileURLToPath(new URL(`../fonts/${f}`, import.meta.url)));
 
 export function toPng(svg: string): Uint8Array {
-  const r = new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Inter' } });
+  const r = new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Onest' } });
   return r.render().asPng();
 }

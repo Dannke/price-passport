@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writ
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildSite } from '../scripts/site.ts';
+import { buildSite, colorsCss } from '../scripts/site.ts';
 import { parseSku } from '../public/sku.js';
 import type { Passport } from '../src/render.ts';
 
@@ -57,24 +57,31 @@ describe('buildSite', () => {
   const r = buildSite(site);
   const cards = readdirSync(join(site, 'card'));
 
-  it('3 SVG на SKU и ровно 1 PNG в схеме source', () => {
+  it('на SKU ровно один SVG и один PNG в палитре light', () => {
     expect(r.passports).toBe(passports.length);
     for (const p of passports) {
-      for (const s of cfg.schemes) expect(cards).toContain(`${p.sku}-${s.id}.svg`);
-      expect(cards.filter((f) => f.startsWith(`${p.sku}`) && f.endsWith('.png'))).toEqual([`${p.sku}.png`]);
-      const svg = readFileSync(join(site, 'card', `${p.sku}-${cfg.source}.svg`), 'utf8');
-      expect(svg).toContain(cfg.schemes.find((s: { id: string }) => s.id === cfg.source).colors.bg1);
+      expect(cards.filter((f) => f.startsWith(`${p.sku}.`)).sort()).toEqual([`${p.sku}.png`, `${p.sku}.svg`]);
+      expect(readFileSync(join(site, 'card', `${p.sku}.svg`), 'utf8')).toContain(`fill="${cfg.light.band}"`);
     }
-    expect(cards.length).toBe(passports.length * (cfg.schemes.length + 1));
+    expect(cards.length).toBe(passports.length * 2);
     expect(r.files).toBe(cards.length);
   });
 
   it('card/ очищена от старых файлов', () => expect(cards).not.toContain('stale-old.svg'));
 
-  it('public и schemes.json скопированы', () => {
+  it('public, colors.css и шрифты на месте; schemes.json не публикуется', () => {
     for (const f of readdirSync(pub)) expect(readFileSync(join(site, f))).toEqual(readFileSync(new URL(f, pub)));
-    expect(JSON.parse(readFileSync(join(site, 'schemes.json'), 'utf8'))).toEqual(cfg);
+    expect(readFileSync(join(site, 'colors.css'), 'utf8')).toBe(colorsCss(cfg));
+    for (const w of [400, 600, 800]) expect(existsSync(join(site, 'fonts', `Onest-${w}.ttf`))).toBe(true);
+    expect(existsSync(join(site, 'schemes.json'))).toBe(false);
     expect(existsSync(join(site, 'index.json'))).toBe(true);
+  });
+
+  it('colors.css: все роли light и dark, плохой цвет — ошибка', () => {
+    const css = colorsCss(cfg);
+    for (const [k, v] of Object.entries(cfg.light)) expect(css).toContain(`--${k}:${v}`);
+    for (const [k, v] of Object.entries(cfg.dark)) expect(css).toContain(`--${k}:${v}`);
+    expect(() => colorsCss({ light: cfg.light, dark: { ...cfg.dark, ink: 'red' } })).toThrow(/dark\.ink/);
   });
 
   it('sku с не-цифрами в имени файла отклоняется', () => {
@@ -88,12 +95,13 @@ describe('buildSite', () => {
 
 describe('public/', () => {
   const files = readdirSync(pub).map((f) => [f, readFileSync(new URL(f, pub), 'utf8')] as const);
-  // Единственный разрешённый абсолютный адрес — пример ссылки WB в подсказке формата.
+  // Разрешены только пример ссылки WB в подсказке формата и пространство имён SVG (не сетевой адрес).
   const EXAMPLE = 'https://www.wildberries.ru/catalog/123456789/detail.aspx';
+  const SVGNS = 'http://www.w3.org/2000/svg';
 
   it.each(files)('%s: нет внешних адресов', (_, text) => {
-    expect(text.split(EXAMPLE).join('').match(/https?:\/\/|\/\/[\w-]+\.[\w.-]+\//g)).toBeNull();
-    expect(text).not.toMatch(/@import|<link[^>]+href="(?!style\.css")|src="(?!app\.js")[^"]*"/);
+    expect(text.split(EXAMPLE).join('').split(SVGNS).join('').match(/https?:\/\/|\/\/[\w-]+\.[\w.-]+\//g)).toBeNull();
+    expect(text).not.toMatch(/@import|<link[^>]+href="(?!(?:colors|style)\.css")|src="(?!app\.js")[^"]*"/);
   });
 
   it.each(files)('%s: нет запрещённых слов', (_, text) => {
@@ -103,7 +111,7 @@ describe('public/', () => {
     expect(text).not.toMatch(new RegExp(banned.join('|'), 'i'));
   });
 
-  it('контраст текста страницы ≥ 4.5 в схеме source', () => {
+  it('контраст текста страницы ≥ 4.5 в обеих темах', () => {
     const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
     const lum = (hex: string) => {
       const [r, g, b] = rgb(hex).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -113,12 +121,18 @@ describe('public/', () => {
       const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
       return (hi + 0.05) / (lo + 0.05);
     };
-    const { ink, white } = cfg.neutrals;
-    const { bg1 } = cfg.schemes.find((s: { id: string }) => s.id === cfg.source).colors;
-    // текст ink на white (основной фон) и на bg1 (шапка, плашка); кнопки — white на ink
-    expect(contrast(ink, white)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(ink, bg1)).toBeGreaterThanOrEqual(4.5);
+    for (const [theme, c] of Object.entries(cfg) as [string, Record<string, string>][]) {
+      if (theme.startsWith('_')) continue;
+      // текст и ссылки на фонах страницы; кнопки: surface на ink, accentInk на accent; подсказка: surface на ink
+      for (const bg of [c.surface, c.band, c.soft]) {
+        expect(contrast(c.ink, bg), `${theme} ink/${bg}`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(c.ink2, bg), `${theme} ink2/${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(contrast(c.accent, c.surface), `${theme} accent`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c.accentInk, c.accent), `${theme} accentInk`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c.surface, c.ink), `${theme} surface/ink`).toBeGreaterThanOrEqual(4.5);
+    }
     // style.css берёт цвета только из переменных, литералов цвета нет
-    expect(readFileSync(new URL('style.css', pub), 'utf8')).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
+    expect(readFileSync(new URL('style.css', pub), 'utf8')).not.toMatch(/#[0-9a-f]{3,8}|rgb\(|hsl\(/i);
   });
 });

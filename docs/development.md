@@ -84,11 +84,12 @@ npm run build
 npm run cards
 ```
 
-- `src/render.ts` — чистая функция «паспорт + цветовая схема → SVG 1200×630». Цвета берутся только из ролей `config/schemes.json` (копия `svg-composer/src/data/schemes.json`), формулировки вердикта и подпись — только из паспорта; в коде рендера лишь нейтральные подписи элементов: «Артикул WB», легенда графика, строка «данные дд.мм.гггг · конфиг <хэш>».
-- `src/png.ts` — PNG через resvg-js со шрифтом `worker/fonts/Inter-{400,600}.ttf`. PNG рендерится на ПК, не в Worker: на бесплатном тарифе Workers даёт 10 мс CPU на запрос.
-- `npm run cards` рендерит фикстуры во всех схемах в `worker/out/` и печатает среднее время. 08.11.2026 на этом ПК (Node 24, 21 карточка): SVG — 0,4 мс, PNG — 36–38 мс.
+- `src/render.ts` — чистая функция «паспорт + палитра → SVG 1200×630». Палитра одна (решение 08.11.2026, SPEC → «Открытые вопросы»): роли `light` из `config/schemes.json`, выбора схемы нет. Формулировки вердикта и подпись — только из паспорта; в коде рендера лишь нейтральные подписи элементов: знак и артикул, легенда, чипы окна, «последний день с данными» и доля от зачёркнутой (округление вниз), строка «данные дд.мм.гггг · конфиг <хэш>», подписи отметок («с … до …» для роста зачёркнутой, «медиана …»).
+- Группы графика в SVG помечены классами (`g-price`, `g-basic`, `g-area`, `g-gaps`, `g-hl`, `g-days`), у `<g class="plot">` есть `data-*` с геометрией. Страница по ним рисует перекрестье, подсказку по дню и переключатели слоёв; в скачанном файле они ни на что не влияют.
+- `src/png.ts` — PNG через resvg-js со шрифтом `worker/fonts/Onest-{400,600,800}.ttf`. PNG рендерится на ПК, не в Worker: на бесплатном тарифе Workers даёт 10 мс CPU на запрос.
+- `npm run cards` рендерит фикстуры в `worker/out/` и печатает среднее время. 08.11.2026 на этом ПК (Node 24, 7 карточек новой раскладки): SVG — 0,75–0,88 мс, PNG — 64–69 мс.
 - Фикстуры `worker/test/fixtures/*.json` строит движок: `python tests/card_fixtures.py`. Pytest проверяет, что они не устарели. Снимки SVG лежат в `worker/test/__snapshots__/`; обновлять — `npx vitest run -u`, дифф смотреть глазами.
-- Шрифт собирает `python scripts/build_fonts.py` из `@fontsource/inter` соседнего svg-composer (нужен `pip install fonttools`). Лицензия — `worker/fonts/OFL.txt`.
+- Шрифт Onest собирает `python scripts/build_fonts.py <папка package>` из распакованного `@fontsource/onest@5.3.1` (`npm pack @fontsource/onest@5.3.1 --ignore-scripts`, затем `tar -xzf fontsource-onest-5.3.1.tgz`; нужен `pip install fonttools`). Берутся подмножества latin, latin-ext (₽), cyrillic и symbols (→). Лицензия — `worker/fonts/OFL.txt`. Оценка ширины строки в `render.ts` 08.11.2026 на Onest завышает реальную ширину на 1–14 %: тест `png.test.ts` проверяет, что не меньше.
 
 ## Публикация
 
@@ -96,12 +97,12 @@ npm run cards
 
 ```powershell
 python -m passport export --out worker\site     # паспорта и index.json; срез - сегодняшний прогон WB
-npm --prefix worker run site                     # SVG во всех схемах, PNG в схеме source, страница
+npm --prefix worker run site                     # SVG и PNG на SKU, colors.css, шрифты, страница
 cd worker; npx wrangler deploy                   # публикация (нужен npx wrangler login)
 ```
 
 - `export` без `--as-of` берёт день последнего прогона WB по Москве. Если сегодня прогона ещё не было, команда выходит с кодом 3 и ничего не пишет.
 - Названия товаров не публикуются: `title` в публичных паспортах `null`, решение 08.11.2026 до прочтения условий площадки. Флаг `--titles` их возвращает.
-- `site\` — `p\<артикул>.json`, `index.json` (сводка по категориям, примеры, подписи кодов из `config/texts.yaml`), `card\<артикул>-<схема>.svg`, `card\<артикул>.png`, страница из `worker\public\`. Папка генерируется, в git её нет.
+- `site\` — `p\<артикул>.json`, `index.json` (сводка по категориям, примеры, подписи кодов из `config/texts.yaml`), `card\<артикул>.svg`, `card\<артикул>.png`, `colors.css` (переменные палитр `light` и `dark` из `config/schemes.json`), `fonts\` (Onest), страница из `worker\public\`. Сборка 1 200 паспортов 08.11.2026 на этом ПК — 83 с (почти всё время — PNG). Папка генерируется, в git её нет.
 - `scripts\publish.ps1` выполняет три шага выше и пишет `logs\publish.log`. В Telegram уходит итог (срез, число паспортов, главный вердикт по кодам, `SITE_URL`) или шаг с ошибкой. Для этого нужны `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SITE_URL` в `.env`. Проверка связки: `python -m passport notify "проверка"`.
 - `scripts\register_task.ps1` регистрирует задачу `PricePassportPublish`: каждый день в 11:30 по Москве, через два часа после `PricePanelDaily`. Удалить задачу: `Unregister-ScheduledTask -TaskName PricePassportPublish`.

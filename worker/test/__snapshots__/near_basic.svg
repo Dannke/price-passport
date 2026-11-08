@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Onest, 'Segoe UI', Arial, sans-serif">
+<defs><pattern id="gap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa7a5" stroke-opacity="0.6" stroke-width="2.5"/></pattern><clipPath id="reveal"><rect class="rev" x="119.8" y="0" width="1032.2" height="630"/></clipPath></defs>
+<rect width="1200" height="630" fill="#beebeb"/>
+<rect x="48" y="44" width="28" height="28" rx="7" fill="#80dada"/>
+<line x1="53" y1="63" x2="71" y2="53" stroke="#141615" stroke-width="3" stroke-linecap="round"/>
+<rect x="760" y="88" width="392" height="152" rx="24" fill="#ffffff"/>
+<rect x="48" y="256" width="1104" height="302" rx="24" fill="#ffffff"/>
+<rect x="1016.9" y="272" width="107.1" height="28" rx="14" fill="#beebeb"/>
+<rect x="903.9" y="272" width="105" height="28" rx="14" fill="#beebeb"/>
+<rect x="772.8" y="272" width="123.1" height="28" rx="14" fill="#beebeb"/>
+<line x1="127.8" x2="1064" y1="496" y2="496" stroke="#d5dddc"/>
+<line x1="127.8" x2="1064" y1="444" y2="444" stroke="#d5dddc"/>
+<line x1="127.8" x2="1064" y1="392" y2="392" stroke="#d5dddc"/>
+<line x1="127.8" x2="1064" y1="340" y2="340" stroke="#d5dddc"/>
+<g class="plot" data-l="127.8" data-step="66.9" data-n="14" data-t="340" data-b="496" data-lo="345" data-hi="360"><g class="g-gaps"><rect x="663.7" y="334" width="64.9" height="162" rx="6" fill="url(#gap)"/></g><g class="g-hl"></g><g class="g-area" clip-path="url(#reveal)"><polygon points="161.2,454.4 228.1,454.4 294.9,454.4 361.8,454.4 428.7,454.4 495.6,454.4 562.4,454.4 629.3,454.4 629.3,454.4 562.4,454.4 495.6,454.4 428.7,454.4 361.8,454.4 294.9,454.4 228.1,454.4 161.2,454.4" fill="#beebeb"/><polygon points="763.1,350.4 829.9,454.4 896.8,454.4 963.7,454.4 1030.6,454.4 1030.6,454.4 963.7,454.4 896.8,454.4 829.9,454.4 763.1,454.4" fill="#beebeb"/></g><g class="g-price" clip-path="url(#reveal)"><polyline points="161.2,454.4 228.1,454.4 294.9,454.4 361.8,454.4 428.7,454.4 495.6,454.4 562.4,454.4 629.3,454.4" fill="none" stroke="#141615" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="763.1,454.4 829.9,454.4 896.8,454.4 963.7,454.4 1030.6,454.4" fill="none" stroke="#141615" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><g class="g-basic" clip-path="url(#reveal)"><polyline points="161.2,454.4 228.1,454.4 294.9,454.4 361.8,454.4 428.7,454.4 495.6,454.4 562.4,454.4 629.3,454.4" fill="none" stroke="#3f4bd1" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 9"/><polyline points="763.1,350.4 829.9,454.4 896.8,454.4 963.7,454.4 1030.6,454.4" fill="none" stroke="#3f4bd1" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 9"/></g><g class="g-end"><circle cx="1030.6" cy="454.4" r="6" fill="#141615"/><text x="1044.6" y="459.4" font-size="15" font-weight="800" fill="#141615">349 ₽</text><text x="1044.6" y="439.4" font-size="15" font-weight="600" fill="#3f4bd1">349 ₽</text></g></g>
+<g class="g-days"><rect x="130.8" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="197.6" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="264.5" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="331.4" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="398.3" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="465.1" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="532" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="598.9" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="665.7" y="528" width="60.9" height="10" rx="3" fill="url(#gap)"/><rect x="732.6" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="799.5" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="866.4" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="933.2" y="528" width="60.9" height="10" rx="3" fill="#141615"/><rect x="1000.1" y="528" width="60.9" height="10" rx="3" fill="#141615"/></g>
+<text x="88" y="68" font-size="20" font-weight="800" fill="#141615" letter-spacing="-0.4">Паспорт цены</text>
+<text x="256.5" y="68" font-size="17" font-weight="400" fill="#4b5251">· Артикул WB 100006</text>
+<text x="1152" y="68" font-size="14" font-weight="400" fill="#4b5251" text-anchor="end">данные 26.10.2026 · конфиг f2ac2640</text>
+<text x="48" y="122" font-size="36" font-weight="800" fill="#141615" letter-spacing="-1">В 13 из 13 дней наблюдений цена</text>
+<text x="48" y="164" font-size="36" font-weight="800" fill="#141615" letter-spacing="-1">была не ниже 95 % зачёркнутой</text>
+<text x="788" y="118" font-size="14" font-weight="400" fill="#4b5251">последний день с данными · 26.10</text>
+<text x="1124" y="158" font-size="14" font-weight="600" fill="#141615" text-anchor="end">100 % от зачёркнутой</text>
+<text x="788" y="162" font-size="34" font-weight="600" fill="#4b5251">349 ₽</text>
+<line x1="782" y1="156" x2="892.5" y2="146" stroke="#e0457a" stroke-width="5" stroke-linecap="round"/>
+<text x="788" y="222" font-size="56" font-weight="800" fill="#141615" letter-spacing="-1.5">349 ₽</text>
+<text x="48" y="582" font-size="14" font-weight="400" fill="#4b5251">по наблюдениям 13.10.2026–26.10.2026, 13 из 14 дней, панель WB, регион -365341 · не оценка продавца</text>
+<line x1="76" x2="102" y1="285" y2="285" stroke="#141615" stroke-width="5" stroke-linecap="round"/>
+<text x="112" y="290" font-size="14" font-weight="400" fill="#141615">цена</text>
+<line x1="169.6" x2="197.6" y1="285" y2="285" stroke="#3f4bd1" stroke-width="4.5" stroke-dasharray="9 5"/>
+<text x="205.6" y="290" font-size="14" font-weight="400" fill="#141615">зачёркнутая</text>
+<rect x="322" y="277" width="26" height="16" rx="4" fill="#beebeb"/>
+<text x="358" y="290" font-size="14" font-weight="400" fill="#141615">разрыв</text>
+<rect x="440.6" y="276" width="18" height="18" rx="4" fill="url(#gap)" stroke="#9aa7a5" stroke-opacity="0.5"/>
+<text x="472.6" y="290" font-size="14" font-weight="400" fill="#141615">нет данных</text>
+<text x="1028.9" y="291" font-size="15" font-weight="400" fill="#141615">панель WB</text>
+<text x="915.9" y="291" font-size="15" font-weight="400" fill="#141615">13.10–26.10</text>
+<text x="784.8" y="291" font-size="15" font-weight="600" fill="#141615">13 из 14 дней</text>
+<text x="115.8" y="501" font-size="14" font-weight="400" fill="#4b5251" text-anchor="end">345 ₽</text>
+<text x="115.8" y="449" font-size="14" font-weight="400" fill="#4b5251" text-anchor="end">350 ₽</text>
+<text x="115.8" y="397" font-size="14" font-weight="400" fill="#4b5251" text-anchor="end">355 ₽</text>
+<text x="115.8" y="345" font-size="14" font-weight="400" fill="#4b5251" text-anchor="end">360 ₽</text>
+<text x="161.2" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">13.10</text>
+<text x="294.9" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">15.10</text>
+<text x="428.7" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">17.10</text>
+<text x="562.4" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">19.10</text>
+<text x="696.2" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">21.10</text>
+<text x="829.9" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">23.10</text>
+<text x="963.7" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">25.10</text>
+<text x="1030.6" y="518" font-size="13" font-weight="400" fill="#4b5251" text-anchor="middle">26.10</text>
+</svg>
