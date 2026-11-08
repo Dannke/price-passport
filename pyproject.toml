@@ -41,6 +41,8 @@ forbidden_modules = [
     "passport.series",
     "passport.config",
     "passport.cli",
+    "passport.export",
+    "passport.notify",
     "passport.schema",
     "psycopg2",
     "dotenv",

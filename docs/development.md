@@ -89,3 +89,19 @@ npm run cards
 - `npm run cards` рендерит фикстуры во всех схемах в `worker/out/` и печатает среднее время. 08.11.2026 на этом ПК (Node 24, 21 карточка): SVG — 0,4 мс, PNG — 36–38 мс.
 - Фикстуры `worker/test/fixtures/*.json` строит движок: `python tests/card_fixtures.py`. Pytest проверяет, что они не устарели. Снимки SVG лежат в `worker/test/__snapshots__/`; обновлять — `npx vitest run -u`, дифф смотреть глазами.
 - Шрифт собирает `python scripts/build_fonts.py` из `@fontsource/inter` соседнего svg-composer (нужен `pip install fonttools`). Лицензия — `worker/fonts/OFL.txt`.
+
+## Публикация
+
+Сайт — статические файлы Cloudflare Workers (Static Assets), кода Worker нет. Решение 08.11.2026: на бесплатном тарифе 20 000 файлов на версию, 25 МиБ на файл, запросы к статике бесплатны (developers.cloudflare.com/workers/platform/limits, проверено 08.11.2026).
+
+```powershell
+python -m passport export --out worker\site     # паспорта и index.json; срез - сегодняшний прогон WB
+npm --prefix worker run site                     # SVG во всех схемах, PNG в схеме source, страница
+cd worker; npx wrangler deploy                   # публикация (нужен npx wrangler login)
+```
+
+- `export` без `--as-of` берёт день последнего прогона WB по Москве. Если сегодня прогона ещё не было, команда выходит с кодом 3 и ничего не пишет.
+- Названия товаров не публикуются: `title` в публичных паспортах `null`, решение 08.11.2026 до прочтения условий площадки. Флаг `--titles` их возвращает.
+- `site\` — `p\<артикул>.json`, `index.json` (сводка по категориям, примеры, подписи кодов из `config/texts.yaml`), `card\<артикул>-<схема>.svg`, `card\<артикул>.png`, страница из `worker\public\`. Папка генерируется, в git её нет.
+- `scripts\publish.ps1` выполняет три шага выше и пишет `logs\publish.log`. В Telegram уходит итог (срез, число паспортов, главный вердикт по кодам, `SITE_URL`) или шаг с ошибкой. Для этого нужны `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SITE_URL` в `.env`. Проверка связки: `python -m passport notify "проверка"`.
+- `scripts\register_task.ps1` регистрирует задачу `PricePassportPublish`: каждый день в 11:30 по Москве, через два часа после `PricePanelDaily`. Удалить задачу: `Unregister-ScheduledTask -TaskName PricePassportPublish`.

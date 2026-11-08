@@ -128,13 +128,27 @@ def test_banned_words_absent():
         ".pytest_cache",
         ".ruff_cache",
         "node_modules",
+        "site",
+        ".wrangler",
     }
     for path in ROOT.rglob("*"):
         if not path.is_file() or skip_dirs & set(path.relative_to(ROOT).parts):
             continue
         if path in ALLOWED or path.parent.name == "agents":
             continue
-        if path.suffix not in {".py", ".md", ".yaml", ".json", ".sql", ".toml", ".ts", ".svg"}:
+        if path.suffix not in {
+            ".py",
+            ".md",
+            ".yaml",
+            ".json",
+            ".sql",
+            ".toml",
+            ".ts",
+            ".svg",
+            ".js",
+            ".html",
+            ".css",
+        }:
             continue
         assert not pattern.search(path.read_text(encoding="utf-8")), path
 

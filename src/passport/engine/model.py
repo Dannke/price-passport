@@ -48,6 +48,8 @@ class Texts:
     caption: str
     findings: dict[str, str]
     words: dict[str, list[str]]
+    categories: dict[str, str]
+    codes: dict[str, str]
 
 
 @dataclass(frozen=True)

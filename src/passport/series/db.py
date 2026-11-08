@@ -62,3 +62,21 @@ def load_series(conn: connection, as_of: dt.date) -> tuple[list[SkuSeries], str]
         days = tuple(Day(row[3], row[4], _num(row[5]), _num(row[6])) for row in group)
         panel.append(SkuSeries(sku, group[0][1], group[0][2], days))
     return panel, (region_row[0] or "") if region_row else ""
+
+
+LAST_RUN_SQL = """
+SELECT max((started_at AT TIME ZONE 'Europe/Moscow')::date),
+       (now() AT TIME ZONE 'Europe/Moscow')::date
+FROM public.parse_runs
+-- Идущий прогон не считаем: публикация в это время взяла бы недособранный день.
+WHERE marketplace = 'wb' AND status <> 'running'
+"""
+
+
+def last_run_day(conn: connection) -> tuple[dt.date | None, dt.date]:
+    """День последнего завершённого прогона WB и сегодняшний день, оба по Москве (часы базы)."""
+    with conn, conn.cursor() as cursor:
+        cursor.execute(LAST_RUN_SQL)
+        row = cursor.fetchone()
+    assert row is not None  # агрегат без GROUP BY всегда возвращает строку
+    return row[0], row[1]
