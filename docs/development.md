@@ -58,7 +58,18 @@ pytest
 ruff check .
 ruff format --check .
 pyright
+lint-imports
 pytest
 ```
 
-`lint-imports` подключается на этапе 1, вместе со слоем `engine`: пока в пакете один слой.
+`lint-imports` проверяет контракт из `pyproject.toml`: `passport.engine` не импортирует ввод-вывод.
+
+## Паспорта
+
+```powershell
+python -m passport build --as-of 2026-10-30 --out out\passports
+```
+
+Строит паспорта всех SKU панели WB на дату среза, проверяет каждый по JSON-схеме и пишет `out\passports\<артикул>.json`; в конце печатает распределение главного вердикта. Повторный запуск на тех же данных и конфиге даёт побайтно те же файлы. Срез позже 30.10.2026 (проверочный) команда строит только после тега `thresholds-frozen`.
+
+Пороги — `config/thresholds.yaml`, формулировки — `config/texts.yaml`; хэш обоих файлов записывается в паспорт. Движок (`src/passport/engine/`) — чистые функции; `lint-imports` запрещает ему импорт базы, конфига с диска и CLI.

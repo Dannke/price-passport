@@ -1,0 +1,17 @@
+# Шаблоны формулировок. Только факты: дни, даты, проценты, источник.
+# Подстановки: {observed_days}, {of_days}, {date_from}, {date_to}, {region} и значения
+# признаков; *_word - слово «день» в нужной форме (words ниже).
+caption: "по наблюдениям {date_from}–{date_to}, {observed_days} из {of_days} {of_days_word}, панель WB, регион {region}"
+findings:
+  DELISTED: "Товар недоступен с {since}"
+  INSUFFICIENT_DATA: "Мало данных: {observed_days} из {of_days} {of_days_word}"
+  BASIC_RAISED: "Зачёркнутая цена выросла на {basic_pct} за {raise_days} {raise_days_word}, цена за это время изменилась на {price_pct}"
+  BASIC_FOLLOWS_PRICE: "Зачёркнутая цена менялась вместе с ценой, разница оставалась около {gap_pct}"
+  PRICE_BELOW_NORMAL: "Цена на {below_pct} ниже медианы за {observed_days} {observed_days_word} наблюдений"
+  NEAR_BASIC: "В {near_days} из {observed_days} {observed_days_of_word} наблюдений цена была не ниже {near_ratio_pct} зачёркнутой"
+  NO_SIGNAL: "Существенных изменений за окно не выявлено"
+words:
+  # После числа: 1 день, 2 дня, 5 дней.
+  day: [день, дня, дней]
+  # После «из»: из 1 дня, из 2 дней, из 5 дней.
+  day_of: [дня, дней, дней]

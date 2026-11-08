@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "passport.schema.json",
+  "title": "Паспорт SKU",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "marketplace", "sku", "title", "category", "source", "window",
+    "series", "headline", "findings", "caption", "features", "context", "data_version"
+  ],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "marketplace": {"const": "wb"},
+    "sku": {"type": "string", "minLength": 1},
+    "title": {"type": ["string", "null"]},
+    "category": {"type": "string"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["panel", "region"],
+      "properties": {
+        "panel": {"const": "WB"},
+        "region": {"type": "string"}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "observed_days", "of_days"],
+      "properties": {
+        "from": {"type": "string", "format": "date"},
+        "to": {"type": "string", "format": "date"},
+        "observed_days": {"type": "integer", "minimum": 0},
+        "of_days": {"type": "integer", "minimum": 1}
+      }
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "status", "price", "basic"],
+        "properties": {
+          "date": {"type": "string", "format": "date"},
+          "status": {"type": "string"},
+          "price": {"type": ["number", "null"]},
+          "basic": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "headline": {"$ref": "#/$defs/code"},
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "text", "evidence"],
+        "properties": {
+          "code": {"$ref": "#/$defs/code"},
+          "text": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "object",
+            "additionalProperties": {"type": ["number", "string", "null"]}
+          }
+        }
+      }
+    },
+    "caption": {"type": "string", "minLength": 1},
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date_from", "date_to", "observed_days", "of_days", "delisted_since", "near_days",
+        "near_share", "gap_depth", "gap_spread", "follow_corr", "price_levels",
+        "basic_raise_pct", "basic_raise_from", "basic_raise_to", "price_change_pct",
+        "last_price", "median_price", "below_median"
+      ],
+      "properties": {
+        "date_from": {"type": "string", "format": "date"},
+        "date_to": {"type": "string", "format": "date"},
+        "observed_days": {"type": "integer"},
+        "of_days": {"type": "integer"},
+        "delisted_since": {"type": ["string", "null"]},
+        "near_days": {"type": ["integer", "null"]},
+        "near_share": {"type": ["number", "null"]},
+        "gap_depth": {"type": ["number", "null"]},
+        "gap_spread": {"type": ["number", "null"]},
+        "follow_corr": {"type": ["number", "null"]},
+        "price_levels": {"type": "integer"},
+        "basic_raise_pct": {"type": ["number", "null"]},
+        "basic_raise_from": {"type": ["string", "null"]},
+        "basic_raise_to": {"type": ["string", "null"]},
+        "price_change_pct": {"type": ["number", "null"]},
+        "last_price": {"type": ["number", "null"]},
+        "median_price": {"type": ["number", "null"]},
+        "below_median": {"type": ["number", "null"]}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gap_percentile_in_category"],
+      "properties": {
+        "gap_percentile_in_category": {"type": ["integer", "null"], "minimum": 0, "maximum": 100}
+      }
+    },
+    "data_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot", "config_hash"],
+      "properties": {
+        "snapshot": {"type": "string", "format": "date"},
+        "config_hash": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "$defs": {
+    "code": {
+      "enum": [
+        "DELISTED", "INSUFFICIENT_DATA", "BASIC_RAISED", "BASIC_FOLLOWS_PRICE",
+        "PRICE_BELOW_NORMAL", "NEAR_BASIC", "NO_SIGNAL"
+      ]
+    }
+  }
+}

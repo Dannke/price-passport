@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import datetime as dt
+import itertools
+from decimal import Decimal
 from pathlib import Path
 
 import psycopg2
 from psycopg2.extensions import connection
+
+from passport.engine.model import Day, SkuSeries
 
 # sql/ лежит в корне репозитория: src/passport/series/db.py -> parents[3].
 SQL_DIR = Path(__file__).resolve().parents[3] / "sql"
@@ -22,3 +27,38 @@ def apply_views(conn: connection) -> list[str]:
         for path in files:
             cursor.execute(path.read_text(encoding="utf-8"))
     return [path.name for path in files]
+
+
+SERIES_SQL = """
+SELECT d.sku, d.category, p.title, d.day, d.day_status, d.price, d.list_price
+FROM analytics.sku_daily_wb d
+LEFT JOIN public.products p ON p.marketplace = 'wb' AND p.sku = d.sku
+WHERE d.day <= %s
+ORDER BY d.sku, d.day
+"""
+
+REGION_SQL = """
+SELECT region FROM public.parse_runs
+WHERE marketplace = 'wb' AND (started_at AT TIME ZONE 'Europe/Moscow')::date <= %s
+ORDER BY started_at DESC
+LIMIT 1
+"""
+
+
+def _num(value: Decimal | None) -> float | None:
+    return float(value) if value is not None else None
+
+
+def load_series(conn: connection, as_of: dt.date) -> tuple[list[SkuSeries], str]:
+    """Дневные ряды SKU панели WB по as_of включительно и регион последнего прогона."""
+    with conn, conn.cursor() as cursor:
+        cursor.execute(SERIES_SQL, (as_of,))
+        rows = cursor.fetchall()
+        cursor.execute(REGION_SQL, (as_of,))
+        region_row = cursor.fetchone()
+    panel = []
+    for sku, group in itertools.groupby(rows, key=lambda row: row[0]):
+        group = list(group)
+        days = tuple(Day(row[3], row[4], _num(row[5]), _num(row[6])) for row in group)
+        panel.append(SkuSeries(sku, group[0][1], group[0][2], days))
+    return panel, (region_row[0] or "") if region_row else ""

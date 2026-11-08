@@ -10,6 +10,8 @@ requires-python = ">=3.11"
 dependencies = [
     "psycopg2-binary==2.9.9",
     "python-dotenv==1.0.1",
+    "PyYAML==6.0.2",
+    "jsonschema==4.23.0",
 ]
 
 [project.optional-dependencies]
@@ -23,6 +25,29 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"passport.schema" = ["*.json"]
+
+# Движок - чистые функции: без БД, файлов конфига и вывода (CLAUDE.md, правило 8).
+[tool.importlinter]
+root_package = "passport"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "engine не зависит от ввода-вывода"
+type = "forbidden"
+source_modules = ["passport.engine"]
+forbidden_modules = [
+    "passport.series",
+    "passport.config",
+    "passport.cli",
+    "passport.schema",
+    "psycopg2",
+    "dotenv",
+    "yaml",
+    "jsonschema",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --tb=short"
@@ -32,6 +57,7 @@ pythonVersion = "3.11"
 venvPath = "."
 venv = ".venv"
 include = ["src", "tests"]
+extraPaths = ["tests"]
 
 [tool.ruff]
 line-length = 100

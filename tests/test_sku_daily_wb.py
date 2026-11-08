@@ -122,3 +122,19 @@ def test_run_reference_explains_gap(rows):
     assert rows[("A", "2026-10-16")]["collected_at"] == dt.datetime(
         2026, 10, 16, 6, 1, tzinfo=dt.UTC
     )
+
+
+def test_load_series_reads_view_until_as_of(db: connection):
+    from passport.series.db import load_series
+
+    with db, db.cursor() as cursor:
+        cursor.execute(SEED)
+        cursor.execute("UPDATE parse_runs SET region = '-365341' WHERE marketplace = 'wb'")
+    apply_views(db)
+    panel, region = load_series(db, dt.date(2026, 10, 16))
+    assert region == "-365341"
+    assert [s.sku for s in panel] == ["A", "B", "C", "D"]
+    a = panel[0]
+    assert [d.date.isoformat() for d in a.days][-1] == "2026-10-16"
+    assert [d.status for d in a.days] == ["observed", "observed", "no_run", "observed"]
+    assert a.days[0].price == a.days[0].basic == 100.0
