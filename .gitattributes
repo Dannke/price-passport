@@ -1,0 +1,3 @@
+# Снимки и фикстуры сравниваются побайтно: LF в любом checkout.
+worker/test/** text eol=lf
+*.ttf binary
