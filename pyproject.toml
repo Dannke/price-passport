@@ -63,5 +63,8 @@ extraPaths = ["tests"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.lint.isort]
+known-first-party = ["passport", "tests_support", "card_fixtures"]
+
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "BLE", "UP"]

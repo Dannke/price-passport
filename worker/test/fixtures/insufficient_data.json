@@ -1,0 +1,142 @@
+{
+  "caption": "по наблюдениям 13.10.2026–26.10.2026, 4 из 14 дней, панель WB, регион -365341 · не оценка продавца",
+  "category": "cases",
+  "context": {
+    "gap_percentile_in_category": null
+  },
+  "data_version": {
+    "config_hash": "fcd72c20016c1add",
+    "snapshot": "2026-10-26"
+  },
+  "features": {
+    "basic_raise_from": "2026-10-13",
+    "basic_raise_pct": 0.0,
+    "basic_raise_to": "2026-10-14",
+    "below_median": 0.0,
+    "date_from": "2026-10-13",
+    "date_to": "2026-10-26",
+    "delisted_since": null,
+    "follow_corr": null,
+    "gap_depth": 0.501672,
+    "gap_spread": 0.0,
+    "last_price": 1490.0,
+    "median_price": 1490.0,
+    "near_days": 0,
+    "near_share": 0.0,
+    "observed_days": 4,
+    "of_days": 14,
+    "price_change_pct": 0.0,
+    "price_levels": 1
+  },
+  "findings": [
+    {
+      "code": "INSUFFICIENT_DATA",
+      "evidence": {
+        "min_days": 7,
+        "observed_days": 4
+      },
+      "text": "Мало данных: 4 из 14 дней"
+    }
+  ],
+  "headline": "INSUFFICIENT_DATA",
+  "marketplace": "wb",
+  "schema_version": "1",
+  "series": [
+    {
+      "basic": 2990.0,
+      "date": "2026-10-13",
+      "price": 1490.0,
+      "status": "observed"
+    },
+    {
+      "basic": 2990.0,
+      "date": "2026-10-14",
+      "price": 1490.0,
+      "status": "observed"
+    },
+    {
+      "basic": 2990.0,
+      "date": "2026-10-15",
+      "price": 1490.0,
+      "status": "observed"
+    },
+    {
+      "basic": 2990.0,
+      "date": "2026-10-16",
+      "price": 1490.0,
+      "status": "observed"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-17",
+      "price": null,
+      "status": "not_collected"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-18",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-19",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-20",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-21",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-22",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-23",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-24",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-25",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-26",
+      "price": null,
+      "status": "no_run"
+    }
+  ],
+  "sku": "100001",
+  "source": {
+    "panel": "WB",
+    "region": "-365341"
+  },
+  "title": null,
+  "window": {
+    "from": "2026-10-13",
+    "observed_days": 4,
+    "of_days": 14,
+    "to": "2026-10-26"
+  }
+}

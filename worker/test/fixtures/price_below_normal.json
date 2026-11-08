@@ -1,0 +1,142 @@
+{
+  "caption": "по наблюдениям 13.10.2026–26.10.2026, 11 из 14 дней, панель WB, регион -365341 · не оценка продавца",
+  "category": "cases",
+  "context": {
+    "gap_percentile_in_category": 100
+  },
+  "data_version": {
+    "config_hash": "fcd72c20016c1add",
+    "snapshot": "2026-10-26"
+  },
+  "features": {
+    "basic_raise_from": "2026-10-13",
+    "basic_raise_pct": 0.0,
+    "basic_raise_to": "2026-10-14",
+    "below_median": 0.224719,
+    "date_from": "2026-10-13",
+    "date_to": "2026-10-26",
+    "delisted_since": null,
+    "follow_corr": null,
+    "gap_depth": 0.552764,
+    "gap_spread": 0.100503,
+    "last_price": 690.0,
+    "median_price": 890.0,
+    "near_days": 0,
+    "near_share": 0.0,
+    "observed_days": 11,
+    "of_days": 14,
+    "price_change_pct": 0.0,
+    "price_levels": 2
+  },
+  "findings": [
+    {
+      "code": "PRICE_BELOW_NORMAL",
+      "evidence": {
+        "below_median": 0.224719,
+        "below_median_min": 0.1
+      },
+      "text": "Цена на 22 % ниже медианы за 11 дней наблюдений"
+    }
+  ],
+  "headline": "PRICE_BELOW_NORMAL",
+  "marketplace": "wb",
+  "schema_version": "1",
+  "series": [
+    {
+      "basic": 1990.0,
+      "date": "2026-10-13",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-14",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-15",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-16",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-17",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-18",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-19",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-20",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-21",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-22",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-23",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": null,
+      "date": "2026-10-24",
+      "price": null,
+      "status": "no_run"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-25",
+      "price": 890.0,
+      "status": "observed"
+    },
+    {
+      "basic": 1990.0,
+      "date": "2026-10-26",
+      "price": 690.0,
+      "status": "observed"
+    }
+  ],
+  "sku": "100005",
+  "source": {
+    "panel": "WB",
+    "region": "-365341"
+  },
+  "title": null,
+  "window": {
+    "from": "2026-10-13",
+    "observed_days": 11,
+    "of_days": 14,
+    "to": "2026-10-26"
+  }
+}

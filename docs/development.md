@@ -73,3 +73,19 @@ python -m passport build --as-of 2026-10-30 --out out\passports
 Строит паспорта всех SKU панели WB на дату среза, проверяет каждый по JSON-схеме и пишет `out\passports\<артикул>.json`; в конце печатает распределение главного вердикта. Повторный запуск на тех же данных и конфиге даёт побайтно те же файлы. Срез позже 30.10.2026 (проверочный) команда строит только после тега `thresholds-frozen`.
 
 Пороги — `config/thresholds.yaml`, формулировки — `config/texts.yaml`; хэш обоих файлов записывается в паспорт. Движок (`src/passport/engine/`) — чистые функции; `lint-imports` запрещает ему импорт базы, конфига с диска и CLI.
+
+## Карточка (`worker/`)
+
+```powershell
+cd worker
+npm install
+npm test
+npm run build
+npm run cards
+```
+
+- `src/render.ts` — чистая функция «паспорт + цветовая схема → SVG 1200×630». Цвета берутся только из ролей `config/schemes.json` (копия `svg-composer/src/data/schemes.json`), формулировки вердикта и подпись — только из паспорта; в коде рендера лишь нейтральные подписи элементов: «Артикул WB», легенда графика, строка «данные дд.мм.гггг · конфиг <хэш>».
+- `src/png.ts` — PNG через resvg-js со шрифтом `worker/fonts/Inter-{400,600}.ttf`. PNG рендерится на ПК, не в Worker: на бесплатном тарифе Workers даёт 10 мс CPU на запрос.
+- `npm run cards` рендерит фикстуры во всех схемах в `worker/out/` и печатает среднее время. 08.11.2026 на этом ПК (Node 24, 21 карточка): SVG — 0,4 мс, PNG — 36–38 мс.
+- Фикстуры `worker/test/fixtures/*.json` строит движок: `python tests/card_fixtures.py`. Pytest проверяет, что они не устарели. Снимки SVG лежат в `worker/test/__snapshots__/`; обновлять — `npx vitest run -u`, дифф смотреть глазами.
+- Шрифт собирает `python scripts/build_fonts.py` из `@fontsource/inter` соседнего svg-composer (нужен `pip install fonttools`). Лицензия — `worker/fonts/OFL.txt`.

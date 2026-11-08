@@ -9,11 +9,11 @@ from pathlib import Path
 
 import jsonschema
 import pytest
-from tests_support import FLAT, series
 
 from passport import config, schema
 from passport.engine.context import gap_percentiles
 from passport.engine.passport import build_all, fmt_pct, plural
+from tests_support import FLAT, series
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = config.load()
@@ -61,14 +61,22 @@ def test_every_code_text_formats_and_carries_caption():
     assert by_sku["3"]["findings"][0]["text"] == "Товар недоступен с 16.10.2026"
     assert by_sku["4"]["findings"][0]["text"] == "Мало данных: 4 из 8 дней"
     caption = by_sku["1"]["caption"]
-    assert caption == "по наблюдениям 13.10.2026–20.10.2026, 8 из 8 дней, панель WB, регион -365341"
+    assert caption == (
+        "по наблюдениям 13.10.2026–20.10.2026, 8 из 8 дней, панель WB, регион -365341"
+        " · не оценка продавца"
+    )
 
 
 def test_templates_cover_all_codes_and_caption_has_facts():
     from passport.engine.rules import CODES
 
     assert set(CFG.texts.findings) == set(CODES)
-    for part in ("{observed_days} из {of_days}", "{date_from}–{date_to}", "панель WB"):
+    for part in (
+        "{observed_days} из {of_days}",
+        "{date_from}–{date_to}",
+        "панель WB",
+        "не оценка продавца",
+    ):
         assert part in CFG.texts.caption
 
 
@@ -112,13 +120,21 @@ ALLOWED = {ROOT / "CLAUDE.md", ROOT / "docs" / "SPEC.md"}
 
 def test_banned_words_absent():
     pattern = re.compile("|".join(BANNED), re.IGNORECASE)
-    skip_dirs = {".git", ".venv", "out", "exploration", ".pytest_cache", ".ruff_cache"}
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "out",
+        "exploration",
+        ".pytest_cache",
+        ".ruff_cache",
+        "node_modules",
+    }
     for path in ROOT.rglob("*"):
         if not path.is_file() or skip_dirs & set(path.relative_to(ROOT).parts):
             continue
         if path in ALLOWED or path.parent.name == "agents":
             continue
-        if path.suffix not in {".py", ".md", ".yaml", ".json", ".sql", ".toml", ".ts"}:
+        if path.suffix not in {".py", ".md", ".yaml", ".json", ".sql", ".toml", ".ts", ".svg"}:
             continue
         assert not pattern.search(path.read_text(encoding="utf-8")), path
 
@@ -126,3 +142,13 @@ def test_banned_words_absent():
 def test_window_dates_in_passport():
     p = passports()[0]
     assert p["window"]["to"] == p["data_version"]["snapshot"] == dt.date(2026, 10, 20).isoformat()
+
+
+def test_card_fixtures_are_current():
+    import card_fixtures
+
+    for name, passport in card_fixtures.fixtures().items():
+        path = card_fixtures.FIXTURES / f"{name}.json"
+        assert path.read_text(encoding="utf-8") == schema.dumps(passport), (
+            f"{path} устарел: python tests/card_fixtures.py"
+        )

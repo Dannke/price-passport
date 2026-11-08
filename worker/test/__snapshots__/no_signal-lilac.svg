@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#d7cdf5"/>
+<rect x="48" y="144" width="1104" height="404" rx="16" fill="#aa9bf0"/>
+<line x1="146.8" x2="1128" y1="510" y2="510" stroke="#181817" stroke-opacity="0.15"/>
+<line x1="146.8" x2="1128" y1="357" y2="357" stroke="#181817" stroke-opacity="0.15"/>
+<line x1="146.8" x2="1128" y1="204" y2="204" stroke="#181817" stroke-opacity="0.15"/>
+<g><polyline points="181.8,435 251.9,435 322,435 392.1,435 462.2,435 532.3,435 602.4,435 672.4,435 742.5,435 812.6,435 882.7,435 952.8,435 1022.9,435 1093,435" fill="none" stroke="#181817" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="181.8,205.5 251.9,205.5 322,205.5 392.1,205.5 462.2,205.5 532.3,205.5 602.4,205.5 672.4,205.5 742.5,205.5 812.6,205.5 882.7,205.5 952.8,205.5 1022.9,205.5 1093,205.5" fill="none" stroke="#181817" stroke-width="7" stroke-linejoin="round" stroke-dasharray="14 8"/><polyline points="181.8,205.5 251.9,205.5 322,205.5 392.1,205.5 462.2,205.5 532.3,205.5 602.4,205.5 672.4,205.5 742.5,205.5 812.6,205.5 882.7,205.5 952.8,205.5 1022.9,205.5 1093,205.5" fill="none" stroke="#7864d7" stroke-width="4" stroke-linejoin="round" stroke-dasharray="14 8"/></g>
+<g fill="#181817">
+<text x="48" y="68" font-size="20" font-weight="400">Артикул WB 100000</text>
+<text x="1152" y="68" font-size="20" font-weight="400" text-anchor="end">данные 26.10.2026 · конфиг fcd72c20</text>
+<text x="48" y="120" font-size="40" font-weight="600">Существенных изменений за окно не выявлено</text>
+<text x="48" y="582" font-size="16" font-weight="400">по наблюдениям 13.10.2026–26.10.2026, 14 из 14 дней, панель WB, регион -365341 · не оценка продавца</text>
+<text x="132.8" y="516" font-size="16" font-weight="400" text-anchor="end">1 000 ₽</text>
+<text x="132.8" y="363" font-size="16" font-weight="400" text-anchor="end">2 000 ₽</text>
+<text x="132.8" y="210" font-size="16" font-weight="400" text-anchor="end">3 000 ₽</text>
+<text x="181.8" y="534" font-size="16" font-weight="400" text-anchor="middle">13.10</text>
+<text x="251.9" y="534" font-size="16" font-weight="400" text-anchor="middle">14.10</text>
+<text x="322" y="534" font-size="16" font-weight="400" text-anchor="middle">15.10</text>
+<text x="392.1" y="534" font-size="16" font-weight="400" text-anchor="middle">16.10</text>
+<text x="462.2" y="534" font-size="16" font-weight="400" text-anchor="middle">17.10</text>
+<text x="532.3" y="534" font-size="16" font-weight="400" text-anchor="middle">18.10</text>
+<text x="602.4" y="534" font-size="16" font-weight="400" text-anchor="middle">19.10</text>
+<text x="672.4" y="534" font-size="16" font-weight="400" text-anchor="middle">20.10</text>
+<text x="742.5" y="534" font-size="16" font-weight="400" text-anchor="middle">21.10</text>
+<text x="812.6" y="534" font-size="16" font-weight="400" text-anchor="middle">22.10</text>
+<text x="882.7" y="534" font-size="16" font-weight="400" text-anchor="middle">23.10</text>
+<text x="952.8" y="534" font-size="16" font-weight="400" text-anchor="middle">24.10</text>
+<text x="1022.9" y="534" font-size="16" font-weight="400" text-anchor="middle">25.10</text>
+<text x="1093" y="534" font-size="16" font-weight="400" text-anchor="middle">26.10</text>
+<text x="112" y="178" font-size="16" font-weight="400">цена</text>
+<text x="222.4" y="178" font-size="16" font-weight="400">зачёркнутая цена</text>
+</g>
+<line x1="72" x2="102" y1="172" y2="172" stroke="#181817" stroke-width="4" stroke-linecap="round"/>
+<line x1="182.4" x2="212.4" y1="172" y2="172" stroke="#181817" stroke-width="7" stroke-dasharray="14 8"/><line x1="182.4" x2="212.4" y1="172" y2="172" stroke="#7864d7" stroke-width="4" stroke-dasharray="14 8"/>
+</svg>
