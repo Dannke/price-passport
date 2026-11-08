@@ -1,0 +1,6 @@
+// Статический сайт на Workers Static Assets, без кода Worker. Папку site/ собирает `npm run site`.
+{
+  "name": "price-passport",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./site" }
+}

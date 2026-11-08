@@ -6,12 +6,14 @@
   "scripts": {
     "test": "vitest run",
     "build": "tsc --noEmit",
-    "cards": "node scripts/cards.ts"
+    "cards": "node scripts/cards.ts",
+    "site": "node scripts/site.ts site"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.158.0"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2"

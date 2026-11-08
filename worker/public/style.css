@@ -1,0 +1,66 @@
+/* Цвета — переменные, их ставит app.js из ролей схемы source (schemes.json); до загрузки — системные. */
+:root {
+  color-scheme: light;
+  --ink: CanvasText;
+  --white: Canvas;
+  --bg1: Canvas;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+header { background: var(--bg1); padding: 0.75rem 0; }
+.brand { margin: 0 auto; max-width: 52rem; padding: 0 1rem; font-weight: 600; font-size: 1.125rem; }
+main { display: block; max-width: 52rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; }
+a { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+main:focus { outline: none; }
+
+.search label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+input[type='text'] {
+  flex: 1 1 14rem;
+  min-width: 0;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+}
+button, .button {
+  display: inline-block;
+  font: inherit;
+  padding: 0.5rem 1rem;
+  color: var(--white);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hint { font-size: 0.9375rem; margin-top: 0.25rem; }
+.error { font-weight: 600; margin: 0.5rem 0 0; }
+.stale { background: var(--bg1); border-left: 4px solid var(--ink); padding: 0.5rem 1rem; }
+
+figure { margin: 1rem 0; }
+img { display: block; max-width: 100%; height: auto; }
+figcaption { margin-top: 0.5rem; font-size: 0.9375rem; }
+.schemes { border: 1px solid var(--ink); border-radius: 0.375rem; margin: 0 0 1rem; }
+.schemes label { display: inline-block; margin-right: 1rem; }
+.actions { margin-top: 1rem; }
+.status input { width: 100%; margin-top: 0.25rem; }
+
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; overflow-wrap: normal; }
+table code { overflow-wrap: anywhere; }
+caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+th, td { border-bottom: 1px solid var(--ink); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: 1.5rem 0; }
+summary { cursor: pointer; font-weight: 600; }
