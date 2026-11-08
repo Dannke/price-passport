@@ -6,10 +6,9 @@ import datetime as dt
 import statistics
 from collections.abc import Sequence
 
-from tests_support import FLAT, START, Point, series
-
 from passport.engine import features, rules
 from passport.engine.model import Thresholds
+from tests_support import FLAT, START, Point, series
 
 # Отдельный набор порогов для тестов: правила проверяются относительно него,
 # а не относительно подобранных значений config/thresholds.yaml.
@@ -166,3 +165,10 @@ def test_signal_priority_pairs():
     assert verdict(follows_and_below)[:2] == [rules.BASIC_FOLLOWS_PRICE, rules.PRICE_BELOW_NORMAL]
     below_and_near = [(100, 100)] * 7 + [(85, 100)]
     assert verdict(below_and_near) == [rules.PRICE_BELOW_NORMAL, rules.NEAR_BASIC]
+
+
+def test_basic_raise_prefers_shortest_span_on_equal_rise():
+    s = series([(100, 150)] * 6 + [(100, 180)] * 2)
+    f = features.compute(s, s.days[-1].date, T)
+    assert f.basic_raise_from is not None and f.basic_raise_to is not None
+    assert (f.basic_raise_to - f.basic_raise_from).days == 1

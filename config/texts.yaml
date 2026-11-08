@@ -1,7 +1,7 @@
 # Шаблоны формулировок. Только факты: дни, даты, проценты, источник.
 # Подстановки: {observed_days}, {of_days}, {date_from}, {date_to}, {region} и значения
 # признаков; *_word - слово «день» в нужной форме (words ниже).
-caption: "по наблюдениям {date_from}–{date_to}, {observed_days} из {of_days} {of_days_word}, панель WB, регион {region}"
+caption: "по наблюдениям {date_from}–{date_to}, {observed_days} из {of_days} {of_days_word}, панель WB, регион {region} · не оценка продавца"
 findings:
   DELISTED: "Товар недоступен с {since}"
   INSUFFICIENT_DATA: "Мало данных: {observed_days} из {of_days} {of_days_word}"

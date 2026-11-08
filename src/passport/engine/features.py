@@ -74,8 +74,15 @@ def _basic_raise(observed: list[Day], t: Thresholds) -> tuple[float, Day, Day] |
 
     Сначала среди отрезков, где рост ≥ R, а цена изменилась не больше доли
     price_share_max от него (SPEC: подходит любой такой отрезок); нет таких -
-    среди всех, чтобы признак был виден в «Как считали».
+    среди всех, чтобы признак был виден в «Как считали». При равном росте -
+    самый короткий отрезок: «за 1 день» точнее, чем «за 3 дня» с тем же ростом.
     """
+
+    def better(rise: float, first: Day, second: Day, best: tuple[float, Day, Day] | None) -> bool:
+        if best is None or rise != best[0]:
+            return best is None or rise > best[0]
+        return (second.date - first.date) < (best[2].date - best[1].date)
+
     best = best_matching = None
     for i, first in enumerate(observed):
         for second in observed[i + 1 :]:
@@ -84,10 +91,10 @@ def _basic_raise(observed: list[Day], t: Thresholds) -> tuple[float, Day, Day] |
             assert first.basic and second.basic and first.price and second.price
             rise = _round(second.basic / first.basic - 1)
             price_change = _round(second.price / first.price - 1)
-            if best is None or rise > best[0]:
+            if better(rise, first, second, best):
                 best = (rise, first, second)
             matches = rise >= t.basic_raise_min and abs(price_change) <= t.price_share_max * rise
-            if matches and (best_matching is None or rise > best_matching[0]):
+            if matches and better(rise, first, second, best_matching):
                 best_matching = (rise, first, second)
     return best_matching or best
 
