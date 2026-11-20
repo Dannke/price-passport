@@ -12,6 +12,8 @@ $python = Join-Path $root ".venv\Scripts\python.exe"
 $log = Join-Path $root "logs\publish.log"
 New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
 $env:PYTHONIOENCODING = "utf-8"
+# PowerShell декодирует вывод python/wrangler кодировкой консоли (cp866): без этого в логе кракозябры.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Write-Log([string]$message) {
     "$(Get-Date -Format 's') $message" | Out-File $log -Append -Encoding utf8
