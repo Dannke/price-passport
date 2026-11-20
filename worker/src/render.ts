@@ -288,10 +288,17 @@ export function renderCard(p: Passport, c: Palette): string {
         text(mid, PLOT.t - 16.5, lab, { size: TYPE.small.size, weight: 600 }, c.surface, 'middle');
     }
   }
-  if (median != null)
-    hl =
-      `<line x1="${n1(plotL)}" x2="${n1(plotR)}" y1="${n1(yv(median))}" y2="${n1(yv(median))}" stroke="${c.ink}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>` +
-      text(plotL + 4, yv(median) - 8, `медиана ${rub(median)}`, { size: TYPE.small.size, weight: 600 }, c.ink);
+  // Подпись медианы — плашкой поверх заливки и линий, иначе разрыв её закрывает.
+  let medianLabel = '';
+  if (median != null) {
+    hl = `<line x1="${n1(plotL)}" x2="${n1(plotR)}" y1="${n1(yv(median))}" y2="${n1(yv(median))}" stroke="${c.ink}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+    const lab = `медиана ${rub(median)}`;
+    const lw = measure(lab, TYPE.small.size, 600) + 16;
+    const ym = yv(median);
+    medianLabel =
+      `<rect x="${n1(plotL + 4)}" y="${n1(ym - 11)}" width="${n1(lw)}" height="22" rx="11" fill="${c.ink}"/>` +
+      text(plotL + 4 + lw / 2, ym + 4.5, lab, { size: TYPE.small.size, weight: 600 }, c.surface, 'middle');
+  }
   chart.push(`<g class="g-hl">${hl}</g>`);
   // Разрыв между зачёркнутой и ценой — только по отрезкам подряд наблюдённых дней.
   const priceRuns = runs(s, 'price');
@@ -315,6 +322,7 @@ export function renderCard(p: Passport, c: Palette): string {
       .join('');
   // Зачёркнутая поверх цены: при совпадении видны обе.
   chart.push(`<g class="g-price" clip-path="url(#reveal)">${line('price', c.ink, 5)}</g>`, `<g class="g-basic" clip-path="url(#reveal)">${line('basic', c.accent, 4.5, DASH)}</g>`);
+  if (medianLabel) chart.push(`<g class="g-hl">${medianLabel}</g>`);
   if (last) {
     const i = s.indexOf(last);
     const yp = yv(last.price!);
