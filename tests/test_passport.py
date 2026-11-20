@@ -115,7 +115,7 @@ BANNED = [
         (1085, 1072, 1082, 1088, 1091, 1090, 1082),
     )
 ]
-ALLOWED = {ROOT / "CLAUDE.md", ROOT / "docs" / "SPEC.md"}
+ALLOWED = {ROOT / ".claude" / "CLAUDE.md", ROOT / "docs" / "SPEC.md"}
 
 
 def test_banned_words_absent():
