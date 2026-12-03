@@ -10,3 +10,14 @@ export function parseSku(input) {
   if (/^\d{4,12}$/.test(s)) return s;
   return s.match(LINK)?.[1] ?? null;
 }
+/** @param {string} sku @param {string | null} bot */
+export function subscriptionHref(sku, bot) {
+  if (!bot || !/^[0-9]{4,12}$/.test(sku)) return null;
+  const url = URL.canParse(bot) ? new URL(bot) : null;
+  if (url?.protocol !== 'https:' || url.hostname !== 't.me' || url.username || url.password
+      || url.port || url.search || url.hash || !/^\/[A-Za-z][A-Za-z0-9_]{3,28}bot$/i.test(url.pathname)) {
+    return null;
+  }
+  url.searchParams.set('start', `wb_${sku}`);
+  return url.href;
+}

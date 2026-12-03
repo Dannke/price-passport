@@ -17,7 +17,7 @@
 
 CREATE OR REPLACE VIEW analytics.sku_daily_wb AS
 WITH runs AS (
-    SELECT run_id, status, started_at,
+    SELECT run_id, status, started_at, region,
            (started_at AT TIME ZONE 'Europe/Moscow')::date AS day
     FROM public.parse_runs
     WHERE marketplace = 'wb'
@@ -35,13 +35,26 @@ panel AS (
 ),
 observations AS (
     SELECT DISTINCT ON (sku, day)
-           sku, day, collected_at, run_id, price, list_price, old_price, is_available
+           sku, day, collected_at, run_id, price, list_price, old_price, is_available,
+           id AS observation_id
     FROM (
         SELECT ph.*, (ph.collected_at AT TIME ZONE 'Europe/Moscow')::date AS day
         FROM public.price_history ph
         WHERE ph.marketplace = 'wb'
     ) ph
-    ORDER BY sku, day, collected_at DESC
+    ORDER BY sku, day, collected_at DESC, id DESC
+),
+observation_regions AS (
+    SELECT ph.sku, (ph.collected_at AT TIME ZONE 'Europe/Moscow')::date AS day,
+           CASE
+               WHEN count(r.region) = 0 THEN 'unknown'
+               WHEN min(r.region) <> max(r.region) OR count(r.region) <> count(*)
+                   THEN 'ambiguous'
+               ELSE 'known'
+           END AS region_status
+    FROM public.price_history ph JOIN runs r USING (run_id)
+    WHERE ph.marketplace = 'wb'
+    GROUP BY 1, 2
 ),
 errors AS (
     SELECT DISTINCT ON (sku, day) sku, day, run_id, error_type
@@ -50,12 +63,12 @@ errors AS (
         FROM public.parse_errors e
         WHERE e.marketplace = 'wb'
     ) e
-    ORDER BY sku, day, occurred_at DESC
+    ORDER BY sku, day, occurred_at DESC, id DESC
 ),
 last_run AS (
     SELECT DISTINCT ON (day) day, run_id
     FROM runs
-    ORDER BY day, started_at DESC
+    ORDER BY day, started_at DESC, run_id DESC
 )
 SELECT
     p.sku,
@@ -74,12 +87,16 @@ SELECT
     o.is_available,
     o.collected_at,
     r.run_id,
-    r.status AS run_status
+    r.status AS run_status,
+    o.observation_id,
+    r.region,
+    regions.region_status
 FROM panel p
 JOIN calendar c
   ON c.day >= p.first_day
  AND (p.last_day IS NULL OR c.day <= p.last_day)
 LEFT JOIN observations o ON o.sku = p.sku AND o.day = c.day
+LEFT JOIN observation_regions regions ON regions.sku = p.sku AND regions.day = c.day
 LEFT JOIN errors e ON o.sku IS NULL AND e.sku = p.sku AND e.day = c.day
 LEFT JOIN last_run lr ON lr.day = c.day
 LEFT JOIN runs r ON r.run_id = COALESCE(o.run_id, e.run_id, lr.run_id);

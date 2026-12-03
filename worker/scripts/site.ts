@@ -27,7 +27,10 @@ export function colorsCss(cfg: { light: Colors; dark: Colors }): string {
   ].join('\n');
 }
 
-export function buildSite(siteDir: string) {
+export function buildSite(siteDir: string, username = process.env.PASSPORT_SUBSCRIPTIONS_BOT_USERNAME) {
+  if (username && !/^[A-Za-z][A-Za-z0-9_]{3,28}bot$/i.test(username)) {
+    throw new Error('Некорректное публичное имя бота подписок');
+  }
   const t = performance.now();
   const cfg: { light: Palette & Colors; dark: Colors } = JSON.parse(readFileSync(SCHEMES, 'utf8'));
   const css = colorsCss(cfg);
@@ -46,6 +49,9 @@ export function buildSite(siteDir: string) {
     files += 2;
   }
   cpSync(join(root, 'public'), siteDir, { recursive: true });
+  writeFileSync(join(siteDir, 'subscription-config.json'), JSON.stringify({
+    bot: username ? `https://t.me/${username}` : null,
+  }));
   rmSync(join(siteDir, 'schemes.json'), { force: true }); // остаток сборок с тремя схемами
   writeFileSync(join(siteDir, 'colors.css'), css);
   cpSync(join(root, 'fonts'), join(siteDir, 'fonts'), { recursive: true });

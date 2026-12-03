@@ -85,6 +85,37 @@ def test_one_row_per_panel_sku_and_day(rows):
     assert len(rows) == 3 * 5 + 2
 
 
+def test_subscription_price_prefers_later_manual_and_uses_stable_tie(db: connection):
+    from passport.series.db import subscription_source
+
+    with db, db.cursor() as cursor:
+        cursor.execute(SEED)
+        cursor.execute("""
+            UPDATE parse_runs SET region = '-365341', finished_at = started_at + interval '10 min'
+            WHERE marketplace = 'wb';
+            INSERT INTO parse_runs
+                (run_id, marketplace, kind, sku_source, status, started_at, finished_at,
+                 total_sku, region)
+            VALUES
+                (7, 'wb', 'manual', 'panel', 'success', '2026-10-13 12:00+00',
+                 '2026-10-13 12:10+00', 1, '-365341'),
+                (8, 'wb', 'manual', 'panel', 'success', '2026-10-13 12:00+00',
+                 '2026-10-13 12:10+00', 1, '-365341');
+            INSERT INTO price_history
+                (marketplace, run_id, sku, collected_at, price, old_price, list_price, is_available)
+            VALUES
+                ('wb', 7, 'A', '2026-10-13 12:05+00', 91, NULL, 101, true),
+                ('wb', 8, 'A', '2026-10-13 12:05+00', 90, NULL, 101, true);
+        """)
+    apply_views(db)
+    _, _, facts = subscription_source(db, dt.date(2026, 10, 13), "-365341")
+    assert next(row[4] for row in facts if row[0] == "A") == Decimal("90.00")
+    with db, db.cursor() as cursor:
+        cursor.execute("UPDATE parse_runs SET region = '-1' WHERE run_id = 7")
+    _, _, facts = subscription_source(db, dt.date(2026, 10, 13), "-365341")
+    assert all(row[0] != "A" for row in facts)
+
+
 def test_statuses_by_day(rows):
     assert statuses(rows, "A") == ["observed", "observed", "no_run", "observed", "unavailable"]
     assert statuses(rows, "B") == ["observed", "not_found", "no_run", "not_found", "not_collected"]
