@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { buildSite, colorsCss } from '../scripts/site.ts';
-import { parseSku } from '../public/sku.js';
+import { parseSku, subscriptionHref } from '../public/sku.js';
 import type { Passport } from '../src/render.ts';
 
 const cfg = JSON.parse(readFileSync(new URL('../../config/schemes.json', import.meta.url), 'utf8'));
@@ -54,7 +54,7 @@ describe('buildSite', () => {
   }));
   mkdirSync(join(site, 'card'));
   writeFileSync(join(site, 'card', 'stale-old.svg'), '<svg/>');
-  const r = buildSite(site);
+  const r = buildSite(site, 'PriceFixtureBot');
   const cards = readdirSync(join(site, 'card'));
 
   it('на SKU ровно один SVG и один PNG в палитре light', () => {
@@ -68,6 +68,16 @@ describe('buildSite', () => {
   });
 
   it('card/ очищена от старых файлов', () => expect(cards).not.toContain('stale-old.svg'));
+
+  it('публикует только адрес бота и добавляет артикул в безопасную ссылку', () => {
+    const config = JSON.parse(readFileSync(join(site, 'subscription-config.json'), 'utf8'));
+    expect(config).toEqual({ bot: 'https://t.me/PriceFixtureBot' });
+    expect(subscriptionHref('409934662', config.bot))
+      .toBe('https://t.me/PriceFixtureBot?start=wb_409934662');
+    expect(subscriptionHref('409934662', 'https://t.me.example.org/PriceFixtureBot')).toBeNull();
+    expect(subscriptionHref('409934662', null)).toBeNull();
+    expect(readdirSync(site)).not.toContain('subscriptions.sqlite');
+  });
 
   it('public, colors.css и шрифты на месте; schemes.json не публикуется', () => {
     for (const f of readdirSync(pub)) expect(readFileSync(join(site, f))).toEqual(readFileSync(new URL(f, pub)));

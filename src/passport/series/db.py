@@ -80,3 +80,45 @@ def last_run_day(conn: connection) -> tuple[dt.date | None, dt.date]:
         row = cursor.fetchone()
     assert row is not None  # агрегат без GROUP BY всегда возвращает строку
     return row[0], row[1]
+
+
+def subscription_source(
+    conn: connection, as_of: dt.date, region: str
+) -> tuple[dt.datetime, list, list]:
+    """Закрытый срез из ряда паспорта, обычная цена остаётся NUMERIC."""
+    with conn, conn.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT max(finished_at) FILTER (WHERE region = %s), bool_or(status = 'running')
+            FROM public.parse_runs
+            WHERE marketplace = 'wb' AND (started_at AT TIME ZONE 'Europe/Moscow')::date = %s
+        """,
+            (region, as_of),
+        )
+        head = cursor.fetchone()
+        if head is None or head[0] is None or head[1]:
+            raise ValueError("Для даты и региона нужен завершённый срез WB")
+        cursor.execute(
+            """
+            SELECT panel.sku, %s, coalesce(p.title, 'Артикул ' || panel.sku)
+            FROM public.sku_panel AS panel
+            LEFT JOIN public.products AS p USING (marketplace, sku)
+            WHERE panel.marketplace = 'wb'
+                AND (panel.first_seen_at AT TIME ZONE 'Europe/Moscow')::date <= %s
+                AND (panel.deactivated_at IS NULL
+                     OR (panel.deactivated_at AT TIME ZONE 'Europe/Moscow')::date > %s)
+            ORDER BY panel.sku
+        """,
+            (region, as_of, as_of),
+        )
+        catalog = cursor.fetchall()
+        cursor.execute(
+            """
+            SELECT sku, day, observation_id::text, %s, price, is_available, day_status
+            FROM analytics.sku_daily_wb
+            WHERE day <= %s AND (region_status = 'known' AND region = %s OR observation_id IS NULL)
+            ORDER BY day, sku
+        """,
+            (region, as_of, region),
+        )
+        return head[0], catalog, cursor.fetchall()

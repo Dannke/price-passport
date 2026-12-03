@@ -1,7 +1,7 @@
 // Главная и страница SKU. Только относительные пути: index.json, p/, card/.
 // Тексты вердиктов — из паспорта и индекса; здесь только подписи интерфейса. Цвета — переменные colors.css.
 // Карточка на странице — тот же SVG, что скачивается; интерактив (перекрестье, подсказка, слои) добавляется поверх.
-import { parseSku } from './sku.js';
+import { parseSku, subscriptionHref } from './sku.js';
 
 // SPEC, «Состояния и ошибки»: данные устарели, если больше 3 дней без обновления.
 const STALE_DAYS = 3;
@@ -314,8 +314,8 @@ async function mountCard(box, p) {
   });
 }
 
-/** @param {Index} index @param {Passport} p */
-function skuPage(index, p) {
+/** @param {Index} index @param {Passport} p @param {string | null} follow */
+function skuPage(index, p, follow) {
   const title = p.findings[0].text;
   const cat = index.categories[p.category];
   document.title = `${title} — Паспорт цены`;
@@ -355,7 +355,8 @@ function skuPage(index, p) {
       el('div', { class: 'row' }, toggles),
       el('div', { class: 'row' },
         el('a', { class: 'btn acc', href: `card/${p.sku}.png`, download: `${p.sku}.png` }, 'Скачать PNG'),
-        el('a', { class: 'btn alt', href: `card/${p.sku}.svg`, download: `${p.sku}.svg` }, 'SVG'), copy),
+        el('a', { class: 'btn alt', href: `card/${p.sku}.svg`, download: `${p.sku}.svg` }, 'SVG'), copy,
+        ...(follow ? [el('a', { class: 'btn alt', href: follow }, 'Следить за товаром')] : [])),
       status,
       ...(p.findings.length > 1 ? [el('ul', { class: 'more' }, ...p.findings.slice(1).map((f) => el('li', {}, f.text)))] : [])),
     el('section', { class: 'sec' }, el('div', { class: 'wrap two' },
@@ -404,7 +405,10 @@ async function start() {
   if (!sku) return home(index, raw);
   if (sku !== raw) history.replaceState(null, '', skuHref(sku));
   if (!Object.hasOwn(index.skus, sku)) return missing(index, sku);
-  skuPage(index, await fetchJson(`p/${sku}.json`));
+  const [passport, config] = await Promise.all([
+    fetchJson(`p/${sku}.json`), fetchJson('subscription-config.json').catch(() => null),
+  ]);
+  skuPage(index, passport, subscriptionHref(sku, config?.bot));
 }
 
 start().catch((e) => {

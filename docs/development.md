@@ -106,3 +106,10 @@ cd worker; npx wrangler deploy                   # публикация (нуж�
 - `site\` — `p\<артикул>.json`, `index.json` (сводка по категориям, примеры, подписи кодов из `config/texts.yaml`), `card\<артикул>.svg`, `card\<артикул>.png`, `colors.css` (переменные палитр `light` и `dark` из `config/schemes.json`), `fonts\` (Onest), страница из `worker\public\`. Сборка 1 200 паспортов 08.11.2026 на этом ПК — 83 с (почти всё время — PNG). Папка генерируется, в git её нет.
 - `scripts\publish.ps1` выполняет три шага выше и пишет `logs\publish.log`. В Telegram уходит итог (срез, число паспортов, главный вердикт по кодам, `SITE_URL`) или шаг с ошибкой. Для этого нужны `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SITE_URL` в `.env`. Проверка связки: `python -m passport notify "проверка"`.
 - `scripts\register_task.ps1` регистрирует задачу `PricePassportPublish`: каждый день в 11:30 по Москве, через два часа после `PricePanelDaily`. Удалить задачу: `Unregister-ScheduledTask -TaskName PricePassportPublish`.
+## Подписки WB после MVP
+
+Локальная точка входа — `python -m passport.subscriptions --db <вне-worker.sqlite> --url <адрес-паспорта> <команда>`. `close-day --as-of <дата> --region=-365341` читает закрытый дневной ряд через отдельную переменную `PASSPORT_SUBSCRIPTIONS_DSN`. После обновления SQL-представления доступны ID наблюдения и статус региона. Публичная схема паспорта остаётся прежней.
+
+Проверка с фикстурой использует `close-day --as-of <дата> --fixture <файл>`, `local-update <файл>` и `dispatch --local <сообщения.jsonl>`; `--now <ISO-время-с-поясом>` ставится перед командой. `status` показывает количества доставок по состояниям. Зависшая передача переходит в `delivery_unknown` при следующей обработке очереди. Решение о повторной отправке принимает оператор после разбора.
+
+При согласованном пилоте `poll` принимает обновления, `dispatch --telegram` отправляет события через отдельный `PASSPORT_SUBSCRIPTIONS_BOT_TOKEN`. Для ссылки сборка сайта использует только публичное `PASSPORT_SUBSCRIPTIONS_BOT_USERNAME`. Подробности переходов и доставки — [в дополнении к SPEC](SPEC-subscriptions.md).
